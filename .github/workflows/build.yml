@@ -1,0 +1,31 @@
+name: Build AbysArena
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Unzip project
+      run: unzip -o AbyssArena.zip -d project
+
+    - name: Build with CMake
+      working-directory: ./project
+      run: |
+        mkdir -p build
+        cd build
+        cmake ..
+        cmake --build .
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: AbysArena-build
+        path: project/build/
